@@ -615,6 +615,7 @@ input::placeholder{color:rgba(141,169,161,.6)}
       </div>
       <form class="rsvp reveal" id="rsvpForm" novalidate>
         <label class="field" for="r-name">Nombre y apellido<input id="r-name" name="fullname" required autocomplete="name" placeholder="Ana Pereira"></label>
+        <label class="field" for="r-contact">Celular o mail <span class="opt">opcional</span><input id="r-contact" name="contact" autocomplete="tel" placeholder="099 123 456"></label>
         <div class="choice" role="radiogroup" aria-label="Asistencia">
           <input type="radio" id="r-yes" name="attending" value="si" checked><label for="r-yes">Ahí voy a estar</label>
           <input type="radio" id="r-no" name="attending" value="no"><label for="r-no">No voy a poder</label>
@@ -805,14 +806,14 @@ input::placeholder{color:rgba(141,169,161,.6)}
   /* Completar con los datos del vínculo prellenado del formulario */
   var GFORM={
     action:"",                 /* https://docs.google.com/forms/d/e/XXXX/formResponse */
-    name:"", attending:"", diet:"", songs:"",   /* entry.123456 de cada pregunta */
+    name:"", attending:"", diet:"", songs:"", contact:"", invitacion:"",   /* entry.123456 de cada pregunta */
     yes:"Sí, ahí voy a estar", no:"No voy a poder"
   };
   var form=document.getElementById("rsvpForm"),status=document.getElementById("r-status"),submit=document.getElementById("r-submit");
   function setStatus(m,k){status.textContent=m;status.className="note"+(k?" "+k:"")}
   var KEY="rsvp-mili-mati";
   function ready(){return GFORM.action&&GFORM.name&&GFORM.attending}
-  try{var prev=JSON.parse(localStorage.getItem(KEY)||"null");if(prev){form.fullname.value=prev.name||"";form.diet.value=prev.diet||"";var s=prev.songs||[];form.song1.value=s[0]||"";form.song2.value=s[1]||"";form.song3.value=s[2]||"";document.getElementById(prev.attending==="no"?"r-no":"r-yes").checked=true;submit.textContent="Enviar de nuevo";setStatus("Ya enviaste tu respuesta. Si algo cambió, podés enviarla otra vez.","ok")}else setStatus(ready()?"Completá tus datos y tocá enviar.":"Muy pronto vas a poder confirmar desde acá.")}catch(e){setStatus("Completá tus datos y tocá enviar.")}
+  try{var prev=JSON.parse(localStorage.getItem(KEY)||"null");if(prev){form.fullname.value=prev.name||"";form.contact.value=prev.contact||"";form.diet.value=prev.diet||"";var s=prev.songs||[];form.song1.value=s[0]||"";form.song2.value=s[1]||"";form.song3.value=s[2]||"";document.getElementById(prev.attending==="no"?"r-no":"r-yes").checked=true;submit.textContent="Enviar de nuevo";setStatus("Ya enviaste tu respuesta. Si algo cambió, podés enviarla otra vez.","ok")}else setStatus(ready()?"Completá tus datos y tocá enviar.":"Muy pronto vas a poder confirmar desde acá.")}catch(e){setStatus("Completá tus datos y tocá enviar.")}
   form.addEventListener("submit",function(e){e.preventDefault();
     if(!ready()){setStatus("Todavía no podés confirmar desde acá. Avisales directamente a Mili y Mati.","err");return}
     var name=form.fullname.value.trim();if(!name){setStatus("Escribí tu nombre para poder enviar.","err");form.fullname.focus();return}
@@ -820,11 +821,11 @@ input::placeholder{color:rgba(141,169,161,.6)}
     var songs=[form.song1.value,form.song2.value,form.song3.value].map(function(v){return v.trim().slice(0,160)}).filter(Boolean);
     var body=new URLSearchParams();
     body.append(GFORM.name,name.slice(0,120));body.append(GFORM.attending,att==="no"?GFORM.no:GFORM.yes);
-    if(GFORM.diet)body.append(GFORM.diet,diet);if(GFORM.songs)body.append(GFORM.songs,songs.join(" / "));
+    if(GFORM.diet)body.append(GFORM.diet,diet);if(GFORM.songs)body.append(GFORM.songs,songs.join(" / "));var para="";try{para=(new URLSearchParams(location.search).get("para")||"").trim().slice(0,60)}catch(e){}if(GFORM.contact)body.append(GFORM.contact,form.contact.value.trim().slice(0,120));if(GFORM.invitacion&&para)body.append(GFORM.invitacion,para);
     submit.disabled=true;setStatus("Enviando…");
     fetch(GFORM.action,{method:"POST",mode:"no-cors",body:body}).then(function(){
       submit.disabled=false;submit.textContent="Enviar de nuevo";
-      try{localStorage.setItem(KEY,JSON.stringify({name:name,attending:att,diet:diet,songs:songs}))}catch(e){}
+      try{localStorage.setItem(KEY,JSON.stringify({name:name,attending:att,diet:diet,songs:songs,contact:form.contact.value.trim()}))}catch(e){}
       setStatus(att==="si"?"¡Gracias, "+name.split(" ")[0]+"! Nos vemos el 17 de abril.":"Gracias por avisarnos. Te vamos a extrañar.","ok")
     },function(){submit.disabled=false;setStatus("No se pudo enviar. Revisá tu conexión y probá de nuevo.","err")})});
 })();
