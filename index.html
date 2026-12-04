@@ -14,7 +14,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Monograma de Mili y Mati y acuarela de Chacra Bonet">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/monograma.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -410,7 +409,11 @@ input::placeholder{color:rgba(141,169,161,.6)}
 .intro.gone{opacity:0;visibility:hidden}
 .intro-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:36px}
 .intro-names{display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--f-caps);font-size:.74rem;letter-spacing:.34em;font-weight:700;text-transform:uppercase;color:rgba(242,231,210,.88);transition:opacity .8s,transform 1s}
-.intro-names span{padding-left:.34em}.intro-names i{font-style:italic;text-transform:none;letter-spacing:0;font-size:1.2em;margin:0 .2em;color:rgba(242,231,210,.7)}
+.intro-names span{padding-left:.34em}
+.intro-para{margin:0;font-family:var(--f-body);font-style:italic;font-size:1.15rem;color:rgba(242,231,210,.78);transition:opacity .8s}
+.intro-para em{font-size:1.35rem;color:rgba(248,241,229,.96);margin-left:.2em}
+.intro.opening .intro-para{opacity:0}
+.para-name{display:block;font-style:italic;font-size:1.3rem;color:var(--accent);margin-bottom:4px}.intro-names i{font-style:italic;text-transform:none;letter-spacing:0;font-size:1.2em;margin:0 .2em;color:rgba(242,231,210,.7)}
 .intro-names .mm-img{width:min(13vw,52px);background:rgba(242,231,210,.92)}
 .intro-hint{font-family:var(--f-caps);font-size:.66rem;letter-spacing:.3em;font-weight:700;text-transform:uppercase;color:var(--sheet);transition:opacity .8s;animation:hint 3.2s ease-in-out infinite}
 @keyframes hint{0%,100%{opacity:.5}50%{opacity:1}}
@@ -505,6 +508,7 @@ input::placeholder{color:rgba(141,169,161,.6)}
       <button class="seal" id="seal" aria-label="Despegar el lacre y abrir la invitación"><span class="halo"></span><span class="wax"></span><span class="shine"></span></button>
       <div id="fx" style="position:absolute;left:50%;top:66.5%;width:0;height:0;z-index:7"></div>
     </div>
+    <p class="intro-para" id="introPara" hidden>Para <em id="paraName"></em></p>
     <p class="intro-hint">Tocá el lacre para abrir</p>
   </div>
   <button class="skip" id="skip" type="button">Entrar sin abrir</button>
@@ -530,7 +534,7 @@ input::placeholder{color:rgba(141,169,161,.6)}
     <div class="scroll"><div class="inner">
       <div class="inv">
         <h1 class="mm reveal" aria-label="Mili y Mati"><div class="mm-img" role="img" aria-label="Monograma M M"></div><span class="mm-names">Mili <i>&amp;</i> Mati</span></h1>
-        <p class="small reveal">Junto a nuestras familias,<br>te invitamos a celebrar nuestro amor</p>
+        <p class="small reveal" id="coverPhrase"><span class="para-name" id="coverPara" hidden></span>Junto a nuestras familias,<br>te invitamos a celebrar nuestro amor</p>
         <svg class="draw flourish fl-cover" viewBox="0 0 160 22" aria-hidden="true"><path d="M6 13 C32 13 48 6 68 9 C75 10 77 14 80 15 C83 14 85 10 92 9 C112 6 128 13 154 13"/><path d="M80 15 C77 9 72 6 67 5 C72 4 78 8 80 15 C82 8 88 4 93 5 C88 6 83 9 80 15"/></svg>
         <div class="bigdate reveal" aria-label="Sábado 17 de abril de 2027"><span class="bd-side">Sábado</span><b>17<small>2027</small></b><span class="bd-side">Abril</span></div>
         <div class="hero-date reveal"><em>17:00 hs · Chacra Bonet</em></div>
@@ -658,6 +662,14 @@ input::placeholder{color:rgba(141,169,161,.6)}
 </main>
 
 <script>
+(function(){try{var q=new URLSearchParams(location.search),n=(q.get("para")||"").trim().slice(0,60);if(!n)return;
+  var pl=/(\sy\s|\se\s|familia|&|,|chicos|chicas|amigos|amigas)/i.test(" "+n+" ");
+  document.getElementById("paraName").textContent=n;document.getElementById("introPara").hidden=false;
+  var cp=document.getElementById("coverPhrase");cp.innerHTML='<span class="para-name"></span>'+"junto a nuestras familias,<br>"+(pl?"los":"te")+" invitamos a celebrar nuestro amor";
+  cp.firstChild.textContent=n+",";
+  var rn=document.getElementById("r-name");if(rn&&!rn.value&&!/familia/i.test(n))rn.value=n;
+}catch(e){}})();
+
 (function(){
   var WEDDING=new Date("2027-04-17T17:30:00-03:00");
   var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
