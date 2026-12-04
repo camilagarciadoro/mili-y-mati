@@ -821,7 +821,7 @@ input::placeholder{color:rgba(141,169,161,.6)}
     var songs=[form.song1.value,form.song2.value,form.song3.value].map(function(v){return v.trim().slice(0,160)}).filter(Boolean);
     var body=new URLSearchParams();
     body.append(GFORM.name,name.slice(0,120));body.append(GFORM.attending,att==="no"?GFORM.no:GFORM.yes);
-    if(GFORM.diet)body.append(GFORM.diet,diet);if(GFORM.songs)body.append(GFORM.songs,songs.join(" / "));var para="";try{para=(new URLSearchParams(location.search).get("para")||"").trim().slice(0,60)}catch(e){}if(GFORM.contact)body.append(GFORM.contact,form.contact.value.trim().slice(0,120));if(GFORM.invitacion&&para)body.append(GFORM.invitacion,para);
+    if(GFORM.diet)body.append(GFORM.diet,diet);if(GFORM.songs)body.append(GFORM.songs,songs.join(" / "));var para="",inv="";try{var qs=new URLSearchParams(location.search);para=(qs.get("para")||"").trim().slice(0,60);var iid=(qs.get("i")||"").replace(/\D/g,"").slice(0,6);inv=(iid?iid+" · ":"")+para}catch(e){}if(GFORM.contact)body.append(GFORM.contact,form.contact.value.trim().slice(0,120));if(GFORM.invitacion&&inv)body.append(GFORM.invitacion,inv);
     submit.disabled=true;setStatus("Enviando…");
     fetch(GFORM.action,{method:"POST",mode:"no-cors",body:body}).then(function(){
       submit.disabled=false;submit.textContent="Enviar de nuevo";
