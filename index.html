@@ -2,7 +2,7 @@
 <title>Mili y Mati</title>
 <meta name="description" content="Mili y Mati se casan · Sábado 17 de abril de 2027 · Chacra Bonet">
 <meta property="og:title" content="Mili y Mati · 17 de abril de 2027">
-<meta property="og:description" content="Junto a nuestras familias, te invitamos a celebrar nuestro amor. Chacra Bonet, 17:00 hs.">
+<meta property="og:description" content="Nos casamos y queremos que seas parte. Chacra Bonet, 17:00 hs.">
 <meta property="og:image" content="https://miliymati.com/img/og2.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miliymati.com/">
@@ -538,7 +538,7 @@ input::placeholder{color:rgba(141,169,161,.6)}
     <div class="scroll"><div class="inner">
       <div class="inv">
         <h1 class="mm reveal" aria-label="Mili y Mati"><div class="mm-img" role="img" aria-label="Monograma M M"></div><span class="mm-names">Mili <i>&amp;</i> Mati</span></h1>
-        <p class="small reveal" id="coverPhrase"><span class="para-name" id="coverPara" hidden></span>Junto a nuestras familias,<br>te invitamos a celebrar nuestro amor</p>
+        <p class="small reveal" id="coverPhrase"><span class="para-name" id="coverPara" hidden></span>Nos casamos y queremos<br>que seas parte</p>
         <svg class="draw flourish fl-cover" viewBox="0 0 160 22" aria-hidden="true"><path d="M6 13 C32 13 48 6 68 9 C75 10 77 14 80 15 C83 14 85 10 92 9 C112 6 128 13 154 13"/><path d="M80 15 C77 9 72 6 67 5 C72 4 78 8 80 15 C82 8 88 4 93 5 C88 6 83 9 80 15"/></svg>
         <div class="bigdate reveal" aria-label="Sábado 17 de abril de 2027"><span class="bd-side">Sábado</span><b>17<small>2027</small></b><span class="bd-side">Abril</span></div>
         <div class="hero-date reveal"><em>17:00 hs · Chacra Bonet</em></div>
@@ -667,7 +667,7 @@ input::placeholder{color:rgba(141,169,161,.6)}
 (function(){try{var q=new URLSearchParams(location.search),n=(q.get("para")||"").trim().slice(0,60);if(!n)return;
   var pl=/(\sy\s|\se\s|familia|&|,|chicos|chicas|amigos|amigas)/i.test(" "+n+" ");
   document.getElementById("paraName").textContent=n;document.getElementById("introPara").hidden=false;
-  var cp=document.getElementById("coverPhrase");cp.innerHTML='<span class="para-name"></span>'+"junto a nuestras familias,<br>"+(pl?"los":"te")+" invitamos a celebrar nuestro amor";
+  var cp=document.getElementById("coverPhrase");cp.innerHTML='<span class="para-name"></span>'+"nos casamos y queremos<br>que "+(pl?"sean":"seas")+" parte";
   cp.firstChild.textContent=n+",";
   var rn=document.getElementById("r-name");if(rn&&!rn.value&&!/familia/i.test(n))rn.value=n;
 }catch(e){}})();
