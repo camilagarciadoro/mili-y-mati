@@ -496,9 +496,9 @@ input::placeholder{color:rgba(141,169,161,.6)}
 #respuesta .title{font-size:clamp(1.9rem,7.6vw,2.3rem)}
 form.rsvp{gap:18px}
 form.rsvp[hidden]{display:none}
-fieldset.choice{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset.choice{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr;gap:10px}
 fieldset.choice legend{grid-column:1/-1;padding:0;margin-bottom:10px;float:left;width:100%}
-fieldset.choice label{display:flex;align-items:center;gap:10px;text-align:left;border-radius:16px;padding:13px 14px;font-size:.62rem;letter-spacing:.12em;line-height:1.35;min-height:54px}
+fieldset.choice label{display:flex;align-items:center;justify-content:flex-start;gap:14px;text-align:left;border-radius:999px;padding:0 22px;font-size:.66rem;letter-spacing:.16em;line-height:1;min-height:50px;white-space:nowrap}
 .choice .dot{flex:none;display:block;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;position:relative;background:none;opacity:1;margin:0;vertical-align:initial}
 .choice .dot::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:currentColor;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .choice input:checked+label .dot::after{transform:scale(1)}
@@ -523,7 +523,7 @@ fieldset.choice label{display:flex;align-items:center;gap:10px;text-align:left;b
 .done-t{font-family:var(--f-script);font-style:italic;font-size:2rem;color:#F2E7D2;margin:6px 0 0}
 .done-x{font-style:italic;font-size:1.12rem;line-height:1.55;max-width:28ch;color:#F2E7D2;margin:0 0 6px}
 #respuesta .tlink{color:#F2E7D2;border-bottom-color:rgba(242,231,210,.6);background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
-@media (max-height:740px){#respuesta .scroll{padding-top:72px}#respuesta .group .flourish{display:none}#respuesta .title{font-size:1.85rem}form.rsvp{gap:14px}fieldset.choice legend{margin-bottom:8px}fieldset.choice label{min-height:48px;padding:10px 12px}.more summary{padding:11px 2px}}
+@media (max-height:740px){#respuesta .scroll{padding-top:72px}#respuesta .group .flourish{display:none}#respuesta .title{font-size:1.85rem}form.rsvp{gap:14px}fieldset.choice legend{margin-bottom:8px}fieldset.choice label{min-height:44px}#respuesta .group .label{display:none}.more summary{padding:11px 2px}}
 </style>
 </head>
 <body>
