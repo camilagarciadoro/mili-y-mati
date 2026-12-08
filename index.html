@@ -490,6 +490,40 @@ input::placeholder{color:rgba(141,169,161,.6)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal,.sketch{opacity:1}.draw *{stroke-dashoffset:0}
 }
+
+/* RSVP rediseñado */
+#respuesta .scroll{padding-top:84px}
+#respuesta .title{font-size:clamp(1.9rem,7.6vw,2.3rem)}
+form.rsvp{gap:18px}
+form.rsvp[hidden]{display:none}
+fieldset.choice{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset.choice legend{grid-column:1/-1;padding:0;margin-bottom:10px;float:left;width:100%}
+fieldset.choice label{display:flex;align-items:center;gap:10px;text-align:left;border-radius:16px;padding:13px 14px;font-size:.62rem;letter-spacing:.12em;line-height:1.35;min-height:54px}
+.choice .dot{flex:none;display:block;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;position:relative;background:none;opacity:1;margin:0;vertical-align:initial}
+.choice .dot::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:currentColor;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.choice input:checked+label .dot::after{transform:scale(1)}
+.choice.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.more{border-top:1px solid rgba(242,231,210,.35);border-bottom:1px solid rgba(242,231,210,.35)}
+.more[hidden]{display:none}
+.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;font-family:var(--f-display);font-size:.62rem;letter-spacing:.16em;font-weight:700;text-transform:uppercase;color:#F2E7D2}
+.more summary::-webkit-details-marker{display:none}
+.more summary em{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:400;font-size:.95rem;margin-left:6px;opacity:.85}
+.more .chev{width:12px;height:8px;flex:none;fill:none;stroke:#F2E7D2;stroke-width:1.5;transition:transform .4s}
+.more[open] .chev{transform:rotate(180deg)}
+.more-body{display:flex;flex-direction:column;gap:18px;padding:4px 0 18px}
+#r-submit[disabled]{opacity:.55;cursor:default}
+#r-status:empty{display:none}
+.rsvp-done{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:10px 0;animation:fadeUp .8s ease both}
+.rsvp-done[hidden]{display:none}
+.done-ic{width:64px;height:64px;fill:none;stroke:#F2E7D2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.done-ic path{stroke-dasharray:40;stroke-dashoffset:40;animation:drawck .7s .25s ease forwards}
+@keyframes drawck{to{stroke-dashoffset:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.done-t{font-family:var(--f-script);font-style:italic;font-size:2rem;color:#F2E7D2;margin:6px 0 0}
+.done-x{font-style:italic;font-size:1.12rem;line-height:1.55;max-width:28ch;color:#F2E7D2;margin:0 0 6px}
+#respuesta .tlink{color:#F2E7D2;border-bottom-color:rgba(242,231,210,.6);background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
+@media (max-height:740px){#respuesta .scroll{padding-top:72px}#respuesta .group .flourish{display:none}#respuesta .title{font-size:1.85rem}form.rsvp{gap:14px}fieldset.choice legend{margin-bottom:8px}fieldset.choice label{min-height:48px;padding:10px 12px}.more summary{padding:11px 2px}}
 </style>
 </head>
 <body>
@@ -617,22 +651,34 @@ input::placeholder{color:rgba(141,169,161,.6)}
       </div>
       <form class="rsvp reveal" id="rsvpForm" novalidate>
         <label class="field" for="r-name">Nombre y apellido<input id="r-name" name="fullname" required autocomplete="name"></label>
-        <label class="field" for="r-contact">Celular o mail <span class="opt">opcional</span><input id="r-contact" name="contact" autocomplete="tel"></label>
-        <div class="choice" role="radiogroup" aria-label="Asistencia">
-          <input type="radio" id="r-yes" name="attending" value="si" checked><label for="r-yes">Ahí voy a estar</label>
-          <input type="radio" id="r-no" name="attending" value="no"><label for="r-no">No voy a poder</label>
-        </div>
-        <label class="field" for="r-diet">Restricciones alimentarias <span class="opt">opcional</span><input id="r-diet" name="diet" placeholder="Vegetariano, celíaco, alergias"></label>
-        <div class="field">Canciones que no pueden faltar <span class="opt">hasta tres, opcional</span>
-          <div class="songs">
-            <input id="r-song1" name="song1" aria-label="Canción 1" placeholder="Artista – canción">
-            <input id="r-song2" name="song2" aria-label="Canción 2" placeholder="Artista – canción">
-            <input id="r-song3" name="song3" aria-label="Canción 3" placeholder="Artista – canción">
+        <fieldset class="choice" id="r-choice">
+          <legend class="field">¿Venís?</legend>
+          <input type="radio" id="r-yes" name="attending" value="si"><label for="r-yes"><span class="dot" aria-hidden="true"></span>Sí, ahí voy a estar</label>
+          <input type="radio" id="r-no" name="attending" value="no"><label for="r-no"><span class="dot" aria-hidden="true"></span>No voy a poder</label>
+        </fieldset>
+        <details class="more" id="r-more">
+          <summary><span class="more-t">Agregar detalles <em>opcional</em></span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5"/></svg></summary>
+          <div class="more-body">
+            <label class="field" for="r-diet">Restricciones alimentarias<input id="r-diet" name="diet" placeholder="Vegetariano, celíaco, alergias"></label>
+            <div class="field">Canciones que no pueden faltar
+              <div class="songs">
+                <input id="r-song1" name="song1" aria-label="Canción 1" placeholder="Artista – canción">
+                <input id="r-song2" name="song2" aria-label="Canción 2" placeholder="Artista – canción">
+                <input id="r-song3" name="song3" aria-label="Canción 3" placeholder="Artista – canción">
+              </div>
+            </div>
+            <label class="field" for="r-contact">Celular o mail<input id="r-contact" name="contact" autocomplete="tel"></label>
           </div>
-        </div>
-        <button class="btn" type="submit" id="r-submit">Enviar respuesta</button>
-        <p class="note" id="r-status">Preparando el formulario…</p>
+        </details>
+        <button class="btn" type="submit" id="r-submit" disabled>Elegí si venís</button>
+        <p class="note" id="r-status"></p>
       </form>
+      <div class="rsvp-done" id="r-done" hidden>
+        <svg class="done-ic" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/><path d="M17 29 L25 37 L40 20"/></svg>
+        <p class="done-t" id="r-done-t">¡Gracias!</p>
+        <p class="done-x" id="r-done-x">Tu respuesta quedó guardada.</p>
+        <button type="button" class="tlink" id="r-edit">Cambiar mi respuesta</button>
+      </div>
     </div></div>
     <button class="next" data-next type="button">Deslizá<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 1 L11 11 L21 1"/></svg></button>
   </div></section>
@@ -664,6 +710,30 @@ input::placeholder{color:rgba(141,169,161,.6)}
   </div></section>
 </main>
 
+<script>
+/* RSVP: interfaz */
+(function(){
+  function q(id){return document.getElementById(id)}
+  var form=q("rsvpForm");if(!form)return;
+  var btn=q("r-submit"),more=q("r-more"),done=q("r-done");
+  function val(){var c=form.querySelector('input[name=attending]:checked');return c?c.value:""}
+  function upd(){var v=val();
+    btn.textContent=!v?"Elegí si venís":(v==="si"?"Confirmar asistencia":"Enviar respuesta");
+    btn.disabled=!v||form.getAttribute("data-locked")==="1";
+    more.hidden=(v==="no");if(v==="no")more.open=false}
+  form.addEventListener("change",function(e){if(e.target&&e.target.name==="attending"){upd();
+    setTimeout(function(){try{btn.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(x){}},150)}});
+  form.addEventListener("submit",function(e){if(!val()){e.preventDefault();e.stopImmediatePropagation();
+    var c=q("r-choice");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}},true);
+  window.RSVPUI={update:upd,done:function(name,att,ya){
+    var first=((name||"").trim().split(/\s+/)[0])||"";
+    q("r-done-t").textContent="¡Gracias"+(first?", "+first:"")+"!";
+    q("r-done-x").textContent=(ya?"Ya recibimos tu respuesta. ":"")+(att==="no"?"Te vamos a extrañar mucho.":"Tu confirmación quedó guardada. Nos vemos el sábado 17 de abril.");
+    form.hidden=true;done.hidden=false}};
+  q("r-edit").addEventListener("click",function(){done.hidden=true;form.hidden=false;upd()});
+  upd();
+})();
+</script>
 <script>
 (function(){try{var q=new URLSearchParams(location.search),n=(q.get("para")||"").trim().slice(0,60);if(!n)return;
   var pl=/(\sy\s|\se\s|familia|&|,|chicos|chicas|amigos|amigas)/i.test(" "+n+" ");
@@ -815,7 +885,7 @@ input::placeholder{color:rgba(141,169,161,.6)}
   function setStatus(m,k){status.textContent=m;status.className="note"+(k?" "+k:"")}
   var KEY="rsvp-mili-mati";
   function ready(){return GFORM.action&&GFORM.name&&GFORM.attending}
-  try{var prev=JSON.parse(localStorage.getItem(KEY)||"null");if(prev){form.fullname.value=prev.name||"";form.contact.value=prev.contact||"";form.diet.value=prev.diet||"";var s=prev.songs||[];form.song1.value=s[0]||"";form.song2.value=s[1]||"";form.song3.value=s[2]||"";document.getElementById(prev.attending==="no"?"r-no":"r-yes").checked=true;submit.textContent="Enviar de nuevo";setStatus("Ya enviaste tu respuesta. Si algo cambió, podés enviarla otra vez.","ok")}else setStatus(ready()?"Completá tus datos y tocá enviar.":"Muy pronto vas a poder confirmar desde acá.")}catch(e){setStatus("Completá tus datos y tocá enviar.")}
+  try{var prev=JSON.parse(localStorage.getItem(KEY)||"null");if(prev){form.fullname.value=prev.name||"";form.contact.value=prev.contact||"";form.diet.value=prev.diet||"";var s=prev.songs||[];form.song1.value=s[0]||"";form.song2.value=s[1]||"";form.song3.value=s[2]||"";document.getElementById(prev.attending==="no"?"r-no":"r-yes").checked=true;setStatus("","");window.RSVPUI&&(RSVPUI.update(),RSVPUI.done(prev.name,prev.attending,true))}else setStatus(ready()?"":"Muy pronto vas a poder confirmar desde acá.")}catch(e){setStatus("")}
   form.addEventListener("submit",function(e){e.preventDefault();
     if(!ready()){setStatus("Todavía no podés confirmar desde acá. Avisales directamente a Mili y Mati.","err");return}
     var name=form.fullname.value.trim();if(!name){setStatus("Escribí tu nombre para poder enviar.","err");form.fullname.focus();return}
@@ -828,7 +898,7 @@ input::placeholder{color:rgba(141,169,161,.6)}
     fetch(GFORM.action,{method:"POST",mode:"no-cors",body:body}).then(function(){
       submit.disabled=false;submit.textContent="Enviar de nuevo";
       try{localStorage.setItem(KEY,JSON.stringify({name:name,attending:att,diet:diet,songs:songs,contact:form.contact.value.trim()}))}catch(e){}
-      setStatus(att==="si"?"¡Gracias, "+name.split(" ")[0]+"! Nos vemos el 17 de abril.":"Gracias por avisarnos. Te vamos a extrañar.","ok")
+      setStatus("","");window.RSVPUI&&RSVPUI.done(name,att)
     },function(){submit.disabled=false;setStatus("No se pudo enviar. Revisá tu conexión y probá de nuevo.","err")})});
 })();
 </script>
