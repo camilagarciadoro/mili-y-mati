@@ -667,7 +667,6 @@ fieldset.choice label{display:flex;align-items:center;justify-content:flex-start
                 <input id="r-song3" name="song3" aria-label="Canción 3" placeholder="Artista – canción">
               </div>
             </div>
-            <label class="field" for="r-contact">Celular o mail<input id="r-contact" name="contact" autocomplete="tel"></label>
           </div>
         </details>
         <button class="btn" type="submit" id="r-submit" disabled>Elegí si venís</button>
@@ -803,29 +802,32 @@ fieldset.choice label{display:flex;align-items:center;justify-content:flex-start
     from.className="page shown "+(fwd?"leave-up":"leave-down");
     to.className="page shown "+(fwd?"enter-up":"enter-down");
     cur=i;markNav();
-    setTimeout(function(){pages.forEach(function(p,k){p.className="page"+(k===cur?" current shown":"")});busy=false},DUR);
+    setTimeout(function(){pages.forEach(function(p,k){p.className="page"+(k===cur?" current shown":"")});busy=false;navEnd=Date.now()},DUR);
   }
   show(0);
 
   function scroller(el){return el&&el.closest?el.closest(".scroll"):null}
   function canScroll(sc,dir){if(!sc)return false;return dir>0?sc.scrollTop+sc.clientHeight<sc.scrollHeight-2:sc.scrollTop>2}
-  var acc=0,accT=0;
+  var acc=0,accT=0,navEnd=0,lastW=0,wLock=false,tStart=0;
   window.addEventListener("wheel",function(e){
     if(menu.classList.contains("show")||!introGone())return;
     var dir=e.deltaY>0?1:-1;
     if(canScroll(scroller(e.target),dir))return;
-    e.preventDefault();if(busy)return;
-    var now=Date.now();if(now-accT>250)acc=0;accT=now;acc+=e.deltaY;
-    if(Math.abs(acc)>40){acc=0;goTo(cur+dir)}
+    e.preventDefault();var now=Date.now(),gap=now-lastW;lastW=now;
+    if(busy){wLock=true;return}
+    if(wLock){if(gap<450)return;wLock=false}
+    if(now-accT>250)acc=0;accT=now;acc+=e.deltaY;
+    if(Math.abs(acc)>40){acc=0;wLock=true;goTo(cur+dir)}
   },{passive:false});
   var ty=null,tsc=null,tTop=0,tx=0;
-  window.addEventListener("touchstart",function(e){if(e.touches.length!==1)return;ty=e.touches[0].clientY;tx=e.touches[0].clientX;tsc=scroller(e.target);tTop=tsc?tsc.scrollTop:0},{passive:true});
+  window.addEventListener("touchstart",function(e){if(e.touches.length!==1)return;ty=e.touches[0].clientY;tx=e.touches[0].clientX;tStart=Date.now();tsc=scroller(e.target);tTop=tsc?tsc.scrollTop:0},{passive:true});
   window.addEventListener("touchend",function(e){
     if(ty===null||!introGone()||menu.classList.contains("show"))return;
     var t=e.changedTouches[0],dy=ty-t.clientY,dx=tx-t.clientX;ty=null;
-    if(Math.abs(dy)<50||Math.abs(dx)>Math.abs(dy))return;
+    if(busy||tStart<navEnd+350)return;
+    if(Math.abs(dy)<60||Math.abs(dx)>Math.abs(dy))return;
     var dir=dy>0?1:-1;
-    if(tsc){var atEnd=dir>0?tTop+tsc.clientHeight>=tsc.scrollHeight-2:tTop<=2;if(!atEnd)return}
+    if(tsc){var atEnd=dir>0?tTop+tsc.clientHeight>=tsc.scrollHeight-2:tTop<=2;var atEndNow=dir>0?tsc.scrollTop+tsc.clientHeight>=tsc.scrollHeight-2:tsc.scrollTop<=2;if(!atEnd||!atEndNow)return}
     goTo(cur+dir);
   },{passive:true});
   window.addEventListener("keydown",function(e){
@@ -885,7 +887,7 @@ fieldset.choice label{display:flex;align-items:center;justify-content:flex-start
   function setStatus(m,k){status.textContent=m;status.className="note"+(k?" "+k:"")}
   var KEY="rsvp-mili-mati";
   function ready(){return GFORM.action&&GFORM.name&&GFORM.attending}
-  try{var prev=JSON.parse(localStorage.getItem(KEY)||"null");if(prev){form.fullname.value=prev.name||"";form.contact.value=prev.contact||"";form.diet.value=prev.diet||"";var s=prev.songs||[];form.song1.value=s[0]||"";form.song2.value=s[1]||"";form.song3.value=s[2]||"";document.getElementById(prev.attending==="no"?"r-no":"r-yes").checked=true;setStatus("","");window.RSVPUI&&(RSVPUI.update(),RSVPUI.done(prev.name,prev.attending,true))}else setStatus(ready()?"":"Muy pronto vas a poder confirmar desde acá.")}catch(e){setStatus("")}
+  try{var prev=JSON.parse(localStorage.getItem(KEY)||"null");if(prev){form.fullname.value=prev.name||"";form.diet.value=prev.diet||"";var s=prev.songs||[];form.song1.value=s[0]||"";form.song2.value=s[1]||"";form.song3.value=s[2]||"";document.getElementById(prev.attending==="no"?"r-no":"r-yes").checked=true;setStatus("","");window.RSVPUI&&(RSVPUI.update(),RSVPUI.done(prev.name,prev.attending,true))}else setStatus(ready()?"":"Muy pronto vas a poder confirmar desde acá.")}catch(e){setStatus("")}
   form.addEventListener("submit",function(e){e.preventDefault();
     if(!ready()){setStatus("Todavía no podés confirmar desde acá. Avisales directamente a Mili y Mati.","err");return}
     var name=form.fullname.value.trim();if(!name){setStatus("Escribí tu nombre para poder enviar.","err");form.fullname.focus();return}
@@ -893,11 +895,11 @@ fieldset.choice label{display:flex;align-items:center;justify-content:flex-start
     var songs=[form.song1.value,form.song2.value,form.song3.value].map(function(v){return v.trim().slice(0,160)}).filter(Boolean);
     var body=new URLSearchParams();
     body.append(GFORM.name,name.slice(0,120));body.append(GFORM.attending,att==="no"?GFORM.no:GFORM.yes);
-    if(GFORM.diet)body.append(GFORM.diet,diet);if(GFORM.songs)body.append(GFORM.songs,songs.join(" / "));var para="",inv="";try{var qs=new URLSearchParams(location.search);para=(qs.get("para")||"").trim().slice(0,60);var iid=(qs.get("i")||"").replace(/\D/g,"").slice(0,6);inv=(iid?iid+" · ":"")+para}catch(e){}if(GFORM.contact)body.append(GFORM.contact,form.contact.value.trim().slice(0,120));if(GFORM.invitacion&&inv)body.append(GFORM.invitacion,inv);
+    if(GFORM.diet)body.append(GFORM.diet,diet);if(GFORM.songs)body.append(GFORM.songs,songs.join(" / "));var para="",inv="";try{var qs=new URLSearchParams(location.search);para=(qs.get("para")||"").trim().slice(0,60);var iid=(qs.get("i")||"").replace(/\D/g,"").slice(0,6);inv=(iid?iid+" · ":"")+para}catch(e){}if(GFORM.contact)body.append(GFORM.contact,"");if(GFORM.invitacion&&inv)body.append(GFORM.invitacion,inv);
     submit.disabled=true;setStatus("Enviando…");
     fetch(GFORM.action,{method:"POST",mode:"no-cors",body:body}).then(function(){
       submit.disabled=false;submit.textContent="Enviar de nuevo";
-      try{localStorage.setItem(KEY,JSON.stringify({name:name,attending:att,diet:diet,songs:songs,contact:form.contact.value.trim()}))}catch(e){}
+      try{localStorage.setItem(KEY,JSON.stringify({name:name,attending:att,diet:diet,songs:songs,contact:""}))}catch(e){}
       setStatus("","");window.RSVPUI&&RSVPUI.done(name,att)
     },function(){submit.disabled=false;setStatus("No se pudo enviar. Revisá tu conexión y probá de nuevo.","err")})});
 })();
