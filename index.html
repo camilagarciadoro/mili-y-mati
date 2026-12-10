@@ -524,6 +524,20 @@ fieldset.choice label{display:flex;align-items:center;justify-content:flex-start
 .done-x{font-style:italic;font-size:1.12rem;line-height:1.55;max-width:28ch;color:#F2E7D2;margin:0 0 6px}
 #respuesta .tlink{color:#F2E7D2;border-bottom-color:rgba(242,231,210,.6);background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
 @media (max-height:740px){#respuesta .scroll{padding-top:72px}#respuesta .group .flourish{display:none}#respuesta .title{font-size:1.85rem}form.rsvp{gap:14px}fieldset.choice legend{margin-bottom:8px}fieldset.choice label{min-height:44px}#respuesta .group .label{display:none}.more summary{padding:11px 2px}}
+
+/* Regalo: cuentas */
+#regalo .inner{gap:20px}
+.cuentas{display:flex;flex-direction:column;gap:12px;width:100%;max-width:330px}
+.cuenta{border:1px solid rgba(242,231,210,.38);border-radius:16px;padding:14px 18px 13px;text-align:left;background:rgba(242,231,210,.06)}
+.c-mon{margin:0 0 6px;font-family:var(--f-display);font-size:.6rem;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:rgba(242,231,210,.85)}
+.c-num{margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.c-num span{font-family:var(--f-display);font-size:1.55rem;letter-spacing:.06em;color:#F2E7D2;font-variant-numeric:tabular-nums}
+.c-copy{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(242,231,210,.55);background:none;color:#F2E7D2;border-radius:999px;padding:6px 12px 6px 10px;font-family:var(--f-display);font-size:.56rem;letter-spacing:.16em;font-weight:700;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.c-copy i{font-style:normal}
+.c-copy svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.c-copy.ok{background:#F2E7D2;color:#557A71}
+.c-det{margin:6px 0 0;font-style:italic;font-size:.98rem;color:rgba(242,231,210,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:740px){#regalo .group .flourish{display:none}#regalo .title{font-size:1.8rem}#regalo .inner{gap:14px}.cuenta{padding:10px 16px 9px}.c-num span{font-size:1.3rem}#regalo .lede{font-size:1rem;line-height:1.45}#regalo .group .label{display:none}.c-det{font-size:.9rem;margin-top:4px}.c-mon{margin-bottom:4px}.cuentas{gap:10px}}
 </style>
 </head>
 <body>
@@ -689,7 +703,19 @@ fieldset.choice label{display:flex;align-items:center;justify-content:flex-start
         <h2 class="title reveal">Tu presencia es nuestro mejor regalo</h2>
         <svg class="draw flourish" viewBox="0 0 160 22" aria-hidden="true"><path d="M6 13 C32 13 48 6 68 9 C75 10 77 14 80 15 C83 14 85 10 92 9 C112 6 128 13 154 13"/><path d="M80 15 C77 9 72 6 67 5 C72 4 78 8 80 15 C82 8 88 4 93 5 C88 6 83 9 80 15"/></svg>
       </div>
-      <p class="lede reveal">Si querés acompañarnos con algo para la luna de miel, más adelante vamos a compartir los datos en esta hoja.</p>
+      <p class="lede reveal">Y si además querés acompañarnos en este nuevo comienzo, te dejamos nuestras cuentas.</p>
+      <div class="cuentas reveal">
+        <div class="cuenta">
+          <p class="c-mon">Pesos · Banco Itaú</p>
+          <p class="c-num"><span>9291212</span><button type="button" class="c-copy" data-copy="9291212" aria-label="Copiar número de cuenta en pesos"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.3"/></svg><i>Copiar</i></button></p>
+          <p class="c-det">Caja de ahorro · Matías Ponce De Leon</p>
+        </div>
+        <div class="cuenta">
+          <p class="c-mon">Dólares · Banco Itaú</p>
+          <p class="c-num"><span>3647412</span><button type="button" class="c-copy" data-copy="3647412" aria-label="Copiar número de cuenta en dólares"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6"/><path d="M10.5 3.2V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.3"/></svg><i>Copiar</i></button></p>
+          <p class="c-det">Caja de ahorro · María Herrera</p>
+        </div>
+      </div>
     </div></div>
     <button class="next" data-next type="button">Deslizá<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 1 L11 11 L21 1"/></svg></button>
   </div></section>
@@ -905,4 +931,11 @@ fieldset.choice label{display:flex;align-items:center;justify-content:flex-start
 })();
 </script>
 
+<script>
+(function(){[].forEach.call(document.querySelectorAll(".c-copy"),function(b){b.addEventListener("click",function(){
+  var v=b.getAttribute("data-copy"),lab=b.querySelector("i");
+  function ok(){b.classList.add("ok");lab.textContent="¡Copiado!";setTimeout(function(){b.classList.remove("ok");lab.textContent="Copiar"},1800)}
+  function fb(){var t=document.createElement("textarea");t.value=v;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(t);ok()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,fb)}else fb()})})})();
+</script>
 </body></html>
